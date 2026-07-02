@@ -161,6 +161,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
-        val DEFAULT_PRESETS = listOf("BUSY", "FOCUS", "CALL", "BRB", "LUNCH", "DND")
+        // Kept to 4 chars so each renders steady on the device (never scrolls).
+        val DEFAULT_PRESETS = listOf("BUSY", "CALL", "BRB", "DND")
     }
 }

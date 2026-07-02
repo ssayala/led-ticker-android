@@ -124,6 +124,8 @@ object Payloads {
     const val LOCATION_LABEL_MAX_BYTES = 23
     const val STATUS_TEXT_MAX_BYTES = 95
     const val STATUS_STATIC_MAX_BYTES = 5
+    // Preset chips are capped to this many chars so each renders steady (no scroll).
+    const val PRESET_MAX_CHARS = 4
     const val TIMER_MAX_MINUTES = 99L
 
     val brightnessRange = 0..15

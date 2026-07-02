@@ -380,9 +380,13 @@ private fun SignFooter(trimmed: String) {
 private fun EditPresetsDialog(app: AppState, onDismiss: () -> Unit) {
     var newPreset by remember { mutableStateOf("") }
     val trimmed = newPreset.trim()
-    val isValid = trimmed.isNotEmpty() && !trimmed.contains("|") &&
-        trimmed.toByteArray(Charsets.UTF_8).size <= Payloads.STATUS_TEXT_MAX_BYTES &&
-        trimmed !in app.presetTexts
+    val invalidReason = when {
+        trimmed.contains("|") -> "Cannot contain ‘|’."
+        trimmed.length > Payloads.PRESET_MAX_CHARS -> "Max ${Payloads.PRESET_MAX_CHARS} characters."
+        trimmed in app.presetTexts -> "Already a preset."
+        else -> null
+    }
+    val isValid = trimmed.isNotEmpty() && invalidReason == null
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -408,7 +412,11 @@ private fun EditPresetsDialog(app: AppState, onDismiss: () -> Unit) {
                         enabled = isValid,
                     ) { Text("Add") }
                 }
-                FooterText("Local to this app — never sent to the device.")
+                if (trimmed.isNotEmpty() && invalidReason != null) {
+                    FooterText(invalidReason, color = MaterialTheme.colorScheme.error)
+                } else {
+                    FooterText("Local to this app — never sent to the device.")
+                }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
